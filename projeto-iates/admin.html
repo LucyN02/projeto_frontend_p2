@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxo - Admin</title>
+    <link rel="shortcut icon" href="images/barco2.png" type="image/x-icon" />
+    <link rel="stylesheet" href="css/default.css" />
+    <script src="js/jquery-3.6.4.min.js"></script>
+    <script src="js/api.js"></script>
+    <style>
+      .login-container {
+        max-width: 400px;
+        margin: 150px auto;
+        background-color: white;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+
+      .login-container h2 {
+        text-align: center;
+        color: var(--darkblue);
+        margin-bottom: 30px;
+      }
+
+      .login-container form {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .login-container .entry {
+        margin-bottom: 20px;
+      }
+
+      .login-container label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--darkblue);
+        font-weight: 600;
+      }
+
+      .login-container input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: var(--pagefont);
+        font-size: 14px;
+      }
+
+      .login-container input:focus {
+        outline: none;
+        border-color: var(--lightblue);
+        box-shadow: 0 0 5px rgba(27, 180, 232, 0.3);
+      }
+
+      .login-button {
+        background-color: var(--lightblue);
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .login-button:hover {
+        background-color: #0e8bb8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="login-container">
+        <h2>Login Admin</h2>
+        <form id="formLogin">
+          <div class="entry">
+            <label for="emailAdmin">E-mail</label>
+            <input type="email" id="emailAdmin" required />
+          </div>
+
+          <div class="entry">
+            <label for="senhaAdmin">Senha</label>
+            <input type="password" id="senhaAdmin" required />
+          </div>
+
+          <button type="submit" class="login-button">Entrar</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function() {
+        $('#formLogin').submit(function(e) {
+          e.preventDefault();
+          
+          // Obter valores dos campos
+          var email = $('#emailAdmin').val();
+          var senha = $('#senhaAdmin').val();
+          
+          // Validar se os campos estão preenchidos
+          if (email === '' || senha === '') {
+            alert('Por favor, preencha todos os campos!');
+            return;
+          }
+          
+          // Criar objeto de login
+          var objLoginSenha = {
+            email: email,
+            senha: senha
+          };
+          
+          // Chamar função da API
+          var resultado = validarUsuario(objLoginSenha);
+          
+          // Verificar resultado
+          if (resultado === true) {
+            // Redirecionar para página de mensagens
+            window.location.href = 'mensagens.html';
+          } else {
+            // Mostrar mensagem de erro
+            alert('E-mail e Senha inválidos');
+            // Limpar campos
+            $('#emailAdmin').val('');
+            $('#senhaAdmin').val('');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
